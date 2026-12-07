@@ -1,0 +1,1 @@
+{"description":"Browser oscilloscope and spectrum analyzer — Web Audio API, no install needed","license":"MIT","name":"web-audio-scope","private":true,"scripts":{"test":"node --test tests/"},"type":"module","version":"1.0.0"}
