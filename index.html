@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Audio Scope — Browser Oscilloscope &amp; Spectrum Analyzer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Web Audio Scope</h1>
+  <p class="tagline">Oscilloscope &amp; spectrum analyzer that runs entirely in the browser — no install, no server.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Source</h2>
+    <div class="row">
+      <button id="btn-mic">Use microphone</button>
+      <button id="btn-sim" class="secondary">Start oscillator simulator</button>
+      <button id="btn-stop" class="secondary" disabled>Stop</button>
+      <span id="source-status" class="muted">No source running. Simulator needs no microphone or permissions.</span>
+    </div>
+    <div class="row" id="sim-controls" hidden>
+      <label>Waveform
+        <select id="waveform">
+          <option value="sine">Sine</option>
+          <option value="square">Square</option>
+          <option value="sawtooth">Sawtooth</option>
+          <option value="triangle">Triangle</option>
+        </select>
+      </label>
+      <label>Frequency
+        <input id="freq" type="range" min="50" max="4000" step="10" value="440">
+        <output id="freq-out">440 Hz</output>
+      </label>
+      <label>Gain
+        <input id="sim-gain" type="range" min="0" max="100" step="5" value="50">
+        <output id="sim-gain-out">50%</output>
+      </label>
+    </div>
+    <p class="muted">Microphone input stays on your device — nothing is uploaded. A secure context (https or localhost) is required for microphone access.</p>
+  </section>
+
+  <section class="card">
+    <h2>Waveform</h2>
+    <canvas id="scope" width="820" height="240"></canvas>
+    <div class="row">
+      <label>Timebase
+        <select id="timebase">
+          <option value="2048">Full buffer</option>
+          <option value="1024">1/2 buffer</option>
+          <option value="512">1/4 buffer</option>
+          <option value="256">1/8 buffer</option>
+        </select>
+      </label>
+      <button id="btn-freeze" class="secondary" disabled>Freeze</button>
+      <button id="btn-wav" class="secondary" disabled>Export WAV (1 s)</button>
+      <button id="btn-csv" class="secondary" disabled>Export CSV</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Spectrum</h2>
+    <canvas id="spectrum" width="820" height="180"></canvas>
+    <p class="muted">Log-frequency scale, 20 Hz – 20 kHz. The peak marker shows the dominant frequency.</p>
+  </section>
+
+  <section class="card">
+    <h2>Measurements</h2>
+    <dl class="measure">
+      <div><dt>Frequency (zero-crossing)</dt><dd id="m-freq-zc">—</dd></div>
+      <div><dt>Dominant frequency (FFT)</dt><dd id="m-freq-fft">—</dd></div>
+      <div><dt>RMS level</dt><dd id="m-rms">—</dd></div>
+      <div><dt>Peak level</dt><dd id="m-peak">—</dd></div>
+      <div><dt>DC offset</dt><dd id="m-dc">—</dd></div>
+      <div><dt>Clipping</dt><dd id="m-clip">—</dd></div>
+    </dl>
+  </section>
+
+  <section class="card">
+    <h2>Why this exists</h2>
+    <p>Checking an audio signal usually means opening a DAW or installing a native oscilloscope. This page gives you a scope and a spectrum analyzer in one click — point it at a microphone, a synth, or the built-in oscillator to verify a tone, find hum, or check levels. The analysis code lives in <code>audio.js</code> and is covered by unit tests.</p>
+  </section>
+</main>
+<footer>
+  <p class="muted">MIT License · <a href="https://github.com/shunichi19990314-oss/web-audio-scope">github.com/shunichi19990314-oss/web-audio-scope</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
